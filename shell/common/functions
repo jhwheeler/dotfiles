@@ -103,3 +103,16 @@ fta() {
     fzf --layout=reverse --height=20% --query="$1" --select-1 --exit-0) &&
   tmux attach -d -t "$session"
 }
+
+# psql-pa - psql into the DB named by SUPABASE_DB_DIRECT_URL in the PA app's .env
+#   (that URL is the REMOTE dev database, not local and not prod)
+psql-pa() {
+  command -v psql >/dev/null || { echo "psql is required: sudo apt install postgresql-client"; return 1; }
+  local env_file="$HOME/projects/pa/web/packages/app/.env"
+  [[ -f "$env_file" ]] || { echo "psql-pa: $env_file not found"; return 1; }
+  local url
+  url=$(grep -E '^SUPABASE_DB_DIRECT_URL=' "$env_file" | head -1 | cut -d= -f2- | sed -e 's/^["'\'']//' -e 's/["'\'']$//')
+  [[ -n "$url" ]] || { echo "psql-pa: SUPABASE_DB_DIRECT_URL is empty in $env_file"; return 1; }
+  echo "psql-pa: connecting to ${url##*@}" >&2
+  psql "$url" "$@"
+}
