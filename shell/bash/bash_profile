@@ -10,3 +10,6 @@
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
+
+# Secrets, kept out of this public repo
+[ -f ~/.bash_profile.local ] && . ~/.bash_profile.local
