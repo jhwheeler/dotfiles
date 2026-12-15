@@ -1,0 +1,7 @@
+\set QUIET 1
+-- Wide rows print one column per line instead of opening the pager.
+\x auto
+-- Quit at once when the output fits (-F), leave it on screen after quitting (-X), scroll long lines sideways (-S).
+\setenv PAGER 'less -SFX'
+\pset null '∅'
+\set QUIET 0

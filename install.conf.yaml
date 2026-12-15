@@ -36,6 +36,9 @@
     # Starship (prompt)
     ~/.config/starship.toml: starship.toml
 
+    # psql
+    ~/.psqlrc: psql/psqlrc
+
     # KMonad (keyboard remapping)
     ~/.config/kmonad: kmonad
 
